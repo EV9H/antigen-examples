@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTIGEN. ／ INDEX OF SPECIMENS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap">
+<style>
+  :root {
+    --ink:        #0a0908;
+    --ink-deep:   #050403;
+    --bone:       #e8e3d6;
+    --bone-65:    rgba(232,227,214,0.65);
+    --bone-42:    rgba(232,227,214,0.42);
+    --bone-28:    rgba(232,227,214,0.28);
+    --hairline:   rgba(232,227,214,0.14);
+    --hairline-d: rgba(232,227,214,0.30);
+    --yellow:     #f3c84a;
+    --yellow-d:   #d8a722;
+    --strike:     rgba(232,227,214,0.34);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .display { font-family: "Geist", -apple-system, sans-serif; letter-spacing: -0.04em; line-height: 0.9; font-weight: 800; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .uc { text-transform: uppercase; letter-spacing: 0.22em; }
+  ::selection { background: var(--yellow); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+
+  /* ─────── top bar ─────── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 18px 28px 18px 96px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 28px;
+    background: rgba(10,9,8,0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+    z-index: 80;
+  }
+  .wordmark {
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .wordmark .dot { color: var(--yellow); }
+  .topbar-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--bone-42);
+    text-align: center;
+  }
+  .topbar-tag b { color: var(--bone); font-weight: 500; }
+  .topbar-links {
+    display: flex;
+    gap: 22px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--bone-65);
+  }
+  .topbar-links a { padding: 4px 0; border-bottom: 1px solid transparent; }
+  .topbar-links a:hover { color: var(--yellow); }
+  .topbar-links a.live { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+  /* ─────── left rail navigator ─────── */
+  .rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 76px;
+    border-right: 1px solid var(--hairline);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 110px;
+    background: var(--ink);
+  }
+  .rail .label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--bone-42);
+    margin-bottom: 36px;
+  }
+  .rail .label b { color: var(--bone); font-weight: 500; }
+  .rail .nums {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    border-top: 1px solid var(--hairline);
+  }
+  .rail .nums a {
+    width: 100%;
+    padding: 18px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--hairline);
+    font-family: "Geist", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--bone-42);
+    transition: color 0.15s, background 0.15s;
+  }
+  .rail .nums a:hover { color: var(--bone); background: rgba(232,227,214,0.04); }
+  .rail .nums a.active { color: var(--yellow); background: rgba(243,200,74,0.06); }
+  .rail .foot {
+    margin-top: auto;
+    padding: 24px 0;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--bone-28);
+    text-align: center;
+    line-height: 1.6;
+    border-top: 1px solid var(--hairline);
+    width: 100%;
+  }
+
+  /* ─────── shell ─────── */
+  main { padding-left: 76px; }
+
+  /* ─────── hero ─────── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 4px double var(--hairline-d);
+    position: relative;
+  }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--bone-65);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .eyebrow .sec { color: var(--yellow); }
+  .eyebrow .sep { color: var(--bone-28); }
+  .hero h1 {
+    margin-top: 56px;
+    font-family: "Geist", sans-serif;
+    font-weight: 900;
+    font-size: clamp(64px, 9vw, 168px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--bone);
+    max-width: 18ch;
+  }
+  .hero h1 .acc { color: var(--yellow); }
+  .hero h1 .strike { text-decoration: line-through; text-decoration-color: var(--yellow); text-decoration-thickness: 6px; color: var(--bone-42); }
+  .hero-sub {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1100px;
+  }
+  .hero-sub p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--bone-65);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hero-sub p b { color: var(--bone); font-weight: 500; }
+  .hero-sub p .y { color: var(--yellow); }
+  .hero-foot {
+    margin-top: 88px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--hairline-d);
+  }
+  .hero-foot > div {
+    padding: 20px 0;
+    border-right: 1px solid var(--hairline);
+  }
+  .hero-foot > div:last-child { border-right: 0; }
+  .hero-foot .lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bone-42);
+    margin-bottom: 10px;
+  }
+  .hero-foot .val {
+    font-family: "Geist", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .hero-foot .val .u {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--bone-42);
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 400;
+  }
+  .scroll-hint {
+    position: absolute;
+    right: 80px;
+    bottom: 28px;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--bone-42);
+  }
+  .scroll-hint .arr { color: var(--yellow); margin-left: 8px; }
+
+  /* ─────── specimen ─────── */
+  .specimen {
+    min-height: 100vh;
+    padding: 96px 80px 80px;
+    border-bottom: 4px double var(--hairline-d);
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 80px;
+    position: relative;
+  }
+  .spec-num-col { position: relative; }
+  .spec-num {
+    font-family: "Geist", sans-serif;
+    font-weight: 900;
+    font-size: clamp(180px, 22vw, 320px);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--yellow);
+    margin-top: -28px;
+  }
+  .spec-num-meta {
+    margin-top: 18px;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bone-42);
+    line-height: 1.7;
+    border-top: 1px solid var(--hairline-d);
+    padding-top: 14px;
+  }
+  .spec-num-meta b { color: var(--bone); font-weight: 500; }
+  .spec-num-meta .y { color: var(--yellow); }
+
+  .spec-body { min-width: 0; }
+  .spec-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--bone-42);
+    margin-bottom: 22px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .spec-eyebrow .sec { color: var(--yellow); }
+  .spec-eyebrow .sep { color: var(--bone-28); }
+  .spec-body h2 {
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 5.6vw, 84px);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: var(--bone);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .spec-body h2 em {
+    font-style: normal;
+    font-family: "Geist", sans-serif;
+    font-weight: 400;
+    color: var(--bone-65);
+    letter-spacing: -0.02em;
+  }
+  .spec-brief {
+    margin-top: 28px;
+    max-width: 64ch;
+    font-size: 13px;
+    color: var(--bone-65);
+    line-height: 1.85;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .spec-brief b { color: var(--bone); font-weight: 500; }
+  .spec-brief .y { color: var(--yellow); }
+
+  /* ─────── frame ─────── */
+  .frame-wrap { margin-top: 56px; }
+  .frame-slate {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 1px solid var(--hairline-d);
+    border-bottom: 0;
+    background: var(--ink-deep);
+  }
+  .frame-slate > div {
+    padding: 14px 20px;
+    border-right: 1px solid var(--hairline);
+  }
+  .frame-slate > div:last-child { border-right: 0; }
+  .frame-slate .lbl {
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--bone-42);
+    margin-bottom: 6px;
+  }
+  .frame-slate .val {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--bone);
+    letter-spacing: 0.06em;
+  }
+  .frame-slate .val.y { color: var(--yellow); }
+  .frame {
+    border: 1px solid var(--hairline-d);
+    background: var(--ink-deep);
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .frame .corner {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink);
+    background: var(--yellow);
+    padding: 4px 10px 3px;
+    z-index: 2;
+  }
+  .frame .stamp {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--bone-65);
+    background: rgba(10,9,8,0.7);
+    padding: 4px 10px 3px;
+    border: 1px solid var(--hairline-d);
+    z-index: 2;
+  }
+  .frame-foot {
+    border: 1px solid var(--hairline-d);
+    border-top: 0;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    background: var(--ink-deep);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--bone-65);
+  }
+  .frame-foot .right { color: var(--bone-42); }
+  .frame-foot .right b { color: var(--yellow); font-weight: 500; }
+
+  /* ─────── refused list & ctas ─────── */
+  .spec-tail {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+  }
+  .refused {
+    border-top: 1px solid var(--hairline-d);
+    padding-top: 22px;
+  }
+  .refused .head {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--yellow);
+    margin-bottom: 18px;
+  }
+  .refused ul { list-style: none; }
+  .refused li {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    color: var(--bone-42);
+    text-decoration: line-through;
+    text-decoration-color: var(--strike);
+    text-decoration-thickness: 1.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    line-height: 2;
+  }
+  .refused li::before { content: "× "; color: var(--yellow); margin-right: 10px; text-decoration: none; display: inline-block; font-weight: 600; }
+  .ctas {
+    border-top: 1px solid var(--hairline-d);
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ctas .head {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    color: var(--bone-42);
+    margin-bottom: 8px;
+  }
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 18px 22px;
+    border: 1px solid var(--hairline-d);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--bone);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .cta:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+  .cta.primary { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 500; }
+  .cta.primary:hover { background: var(--bone); border-color: var(--bone); }
+  .cta .arr { font-family: "Geist", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0; }
+
+  /* ─────── pending specimen ─────── */
+  .pending {
+    min-height: 70vh;
+    padding: 96px 80px 96px;
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) 1fr;
+    gap: 80px;
+    border-bottom: 4px double var(--hairline-d);
+  }
+  .pending .num {
+    font-family: "Geist", sans-serif;
+    font-weight: 900;
+    font-size: clamp(180px, 22vw, 320px);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--bone-28);
+    margin-top: -28px;
+  }
+  .pending .body { padding-top: 12px; }
+  .pending .body .eyebrow { margin-bottom: 22px; }
+  .pending h2 {
+    font-family: "Geist", sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 5.4vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--bone-42);
+  }
+  .pending h2 em {
+    font-style: normal;
+    font-family: "Geist", sans-serif;
+    font-weight: 400;
+    color: var(--bone-28);
+  }
+  .pending .body p {
+    margin-top: 28px;
+    max-width: 60ch;
+    font-size: 13px;
+    color: var(--bone-65);
+    line-height: 1.85;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .pending .ctas { margin-top: 40px; max-width: 480px; }
+
+  /* ─────── footer ─────── */
+  footer {
+    padding: 64px 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 40px;
+    align-items: end;
+    color: var(--bone-65);
+  }
+  footer .col-cred {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    line-height: 2.1;
+  }
+  footer .col-cred b { color: var(--bone); font-weight: 500; }
+  footer .col-cred .y { color: var(--yellow); }
+  footer .col-meta {
+    text-align: right;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    line-height: 1.8;
+    color: var(--bone-42);
+  }
+  footer .col-meta b { color: var(--bone); font-weight: 500; }
+  footer .wordmark-big {
+    font-family: "Geist", sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    color: var(--bone);
+  }
+  footer .wordmark-big .dot { color: var(--yellow); }
+
+  /* ─────── responsive ─────── */
+  @media (max-width: 1100px) {
+    .topbar { padding: 14px 20px 14px 76px; grid-template-columns: auto auto; }
+    .topbar-tag { display: none; }
+    .rail { width: 60px; padding-top: 86px; }
+    .rail .label { display: none; }
+    .rail .nums a { font-size: 13px; padding: 14px 0; }
+    main { padding-left: 60px; }
+    .hero { padding: 110px 28px 60px; }
+    .hero-sub { grid-template-columns: 1fr; gap: 28px; }
+    .hero-foot { grid-template-columns: repeat(2, 1fr); }
+    .hero-foot > div:nth-child(2) { border-right: 0; }
+    .scroll-hint { right: 28px; }
+    .specimen, .pending { padding: 72px 28px 60px; grid-template-columns: 1fr; gap: 40px; }
+    .spec-num, .pending .num { font-size: 160px; margin-top: 0; }
+    .spec-tail { grid-template-columns: 1fr; gap: 36px; }
+    .frame-slate { grid-template-columns: repeat(2, 1fr); }
+    .frame-slate > div:nth-child(2) { border-right: 0; }
+    .frame-slate > div { border-bottom: 1px solid var(--hairline); }
+    footer { grid-template-columns: 1fr; padding: 48px 28px 32px; gap: 28px; }
+    footer .col-meta { text-align: left; }
+    footer .wordmark-big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ───────── top bar ───────── -->
+<header class="topbar">
+  <div class="wordmark">ANTIGEN<span class="dot">.</span></div>
+  <div class="topbar-tag"><b>INDEX OF SPECIMENS</b> ／ V0.2 ／ 2026.04.30 ／ 02 LIVE</div>
+  <nav class="topbar-links">
+    <a href="https://github.com/EV9H/ANTIGEN.skill" class="live">GH ／ SOURCE ↗</a>
+    <a href="#nav-00">READ THE SKILL</a>
+  </nav>
+</header>
+
+<!-- ───────── left rail ───────── -->
+<aside class="rail">
+  <div class="label"><b>ANTIGEN</b> ／ INDEX</div>
+  <div class="nums">
+    <a href="#nav-00" class="active">00</a>
+    <a href="#nav-01">01</a>
+    <a href="#nav-02">02</a>
+    <a href="#nav-03">03</a>
+  </div>
+  <div class="foot">CC<br>BY<br>SA<br>4.0</div>
+</aside>
+
+<main>
+
+<!-- ───────── hero / 00 INDEX ───────── -->
+<section id="nav-00" class="hero">
+  <div>
+    <div class="eyebrow">
+      <span class="sec">§ NO. 00</span>
+      <span class="sep">／</span>
+      <span>INDEX</span>
+      <span class="sep">／</span>
+      <span>2 SPECIMENS LIVE, 1 PENDING</span>
+      <span class="sep">／</span>
+      <span>UPDATED 2026.04.30</span>
+    </div>
+    <h1>Refusing the <span class="strike">average</span> <span class="acc">default</span>,<br>one specimen at a time.</h1>
+  </div>
+
+  <div>
+    <div class="hero-sub">
+      <p><b>ANTIGEN</b> is a Claude Code skill that makes Claude refuse the AI-generic frontend default. <span class="y">No more v0-with-a-gradient.</span> No more shadcn-out-of-the-box. No more "Get started in seconds."</p>
+      <p>This page is the <b>index of specimens</b> — every frontend produced under the skill, archived as a numbered specimen with the design language used and the patterns it refused. The page itself is a specimen of the skill's own ethos.</p>
+    </div>
+
+    <div class="hero-foot">
+      <div>
+        <div class="lbl">Specimens / Live</div>
+        <div class="val">02 <span class="u">/ shipped</span></div>
+      </div>
+      <div>
+        <div class="lbl">Languages / Bundled</div>
+        <div class="val">04 <span class="u">/ in skill</span></div>
+      </div>
+      <div>
+        <div class="lbl">Refusals / Catalogued</div>
+        <div class="val">68 <span class="u">/ banned tokens</span></div>
+      </div>
+      <div>
+        <div class="lbl">Build / Stamp</div>
+        <div class="val">v0.2 <span class="u">/ 2026.04</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">SCROLL ／ 02 SPECIMENS BELOW <span class="arr">↓</span></div>
+</section>
+
+<!-- ───────── SPECIMEN 01 ───────── -->
+<section id="nav-01" class="specimen">
+  <div class="spec-num-col">
+    <div class="spec-num">01</div>
+    <div class="spec-num-meta">
+      <div><b>SHIPPED</b> ／ 2026.04.28</div>
+      <div>LANG ／ <span class="y">PIRATE-BROADCAST</span></div>
+      <div>STACK ／ NEXT 16 · REACT 19</div>
+      <div>VIEWPORT ／ 1440 × 900</div>
+    </div>
+  </div>
+
+  <div class="spec-body">
+    <div class="spec-eyebrow">
+      <span class="sec">§ SPECIMEN NO. 01</span>
+      <span class="sep">／</span>
+      <span>FAKE ARTIST LANDING</span>
+      <span class="sep">／</span>
+      <span>PIRATE-BROADCAST</span>
+    </div>
+    <h2>FRQNCY <span style="color:var(--yellow);">88.6</span><br><em>fake electronic music artist landing.</em></h2>
+    <p class="spec-brief">A fake London-pirate-radio identity for an imagined electronic artist <b>FRQNCY 88.6</b>. Built from the <b>pirate-broadcast</b> language — ink-cobalt ground, <span class="y">acid lime + siren red</span> accents, condensed display sans, LCD-readout numerals, dial ticks across the hero. Reads like an NTS / Hyperdub catalog page, NOT a Spotify-embed musician site.</p>
+
+    <div class="frame-wrap">
+      <div class="frame-slate">
+        <div><div class="lbl">Viewport</div><div class="val">1440 × 900</div></div>
+        <div><div class="lbl">Device</div><div class="val">chrome / mac</div></div>
+        <div><div class="lbl">Lang</div><div class="val">en-GB</div></div>
+        <div><div class="lbl">Family</div><div class="val">anton · vt323 · jbm</div></div>
+        <div><div class="lbl">Build</div><div class="val y">FRQ-001 / V0.2</div></div>
+      </div>
+      <div class="frame">
+        <span class="corner">§ FIG. 01</span>
+        <span class="stamp">FULL · 2880 × 1800</span>
+        <img src="../01/screenshots/01-hero.png" alt="FRQNCY 88.6 hero — pirate-broadcast specimen">
+      </div>
+      <div class="frame-foot">
+        <div>FIG. 01 ／ FRQNCY 88.6 — HERO ／ DIAL TICKS · LCD READOUT · ACID-LIME WORDMARK</div>
+        <div class="right"><b>FRQ-001</b></div>
+      </div>
+    </div>
+
+    <div class="spec-tail">
+      <div class="refused">
+        <div class="head">× REFUSED — what this is NOT</div>
+        <ul>
+          <li>Squarespace musician hero (centered beige photo)</li>
+          <li>Spotify embed + "stream now" / linktree</li>
+          <li>Vaporwave teal-and-magenta grid</li>
+          <li>Cyan-to-emerald gradient text headlines</li>
+          <li>v0 with sparkle and rounded-2xl cards</li>
+          <li>Boiler Room white-on-black clone</li>
+        </ul>
+      </div>
+      <div class="ctas">
+        <div class="head">→ AVAILABLE VIEWS</div>
+        <a class="cta primary" href="../01/out/" target="_blank">VIEW LIVE <span class="arr">↗</span></a>
+        <a class="cta" href="https://github.com/EV9H/ANTIGEN.skill/blob/main/skill/languages/pirate-broadcast.md" target="_blank">READ THE LANGUAGE <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SPECIMEN 02 ───────── -->
+<section id="nav-02" class="specimen">
+  <div class="spec-num-col">
+    <div class="spec-num">02</div>
+    <div class="spec-num-meta">
+      <div><b>SHIPPED</b> ／ 2026.04.30</div>
+      <div>LANG ／ <span class="y">APOTHECARY-AUBERGINE</span></div>
+      <div>STACK ／ STATIC HTML</div>
+      <div>VIEWPORT ／ 1440 × 900</div>
+    </div>
+  </div>
+
+  <div class="spec-body">
+    <div class="spec-eyebrow">
+      <span class="sec">§ SPECIMEN NO. 02</span>
+      <span class="sep">／</span>
+      <span>B2B CHECKOUT — CHINESE</span>
+      <span class="sep">／</span>
+      <span>APOTHECARY-AUBERGINE</span>
+    </div>
+    <h2>瑞鹿製乳<br><em>RUI LU CREAM CO.<br>B2B 批發報價單 + 結算.</em></h2>
+    <p class="spec-brief">A two-page B2B catalog + checkout for a fictional 1907-vintage Chinese cream manufactory. Built from the <b>apothecary-aubergine</b> language (derived in-session) — rice-paper cream ground, <span class="y">deep imperial aubergine</span>, Chinese capital numerals 壹 / 貳 / 叁, rotated 印章 chop-stamp brand mark, hairline ledger ruler down the left margin. Reads like a 19th-century Chinese trading-house ledger, NOT a Tmall checkout.</p>
+
+    <div class="frame-wrap">
+      <div class="frame-slate">
+        <div><div class="lbl">Viewport</div><div class="val">1440 × 900</div></div>
+        <div><div class="lbl">Device</div><div class="val">chrome / mac</div></div>
+        <div><div class="lbl">Lang</div><div class="val">zh-CN</div></div>
+        <div><div class="lbl">Family</div><div class="val">noto-serif-sc · jbm · garamond</div></div>
+        <div><div class="lbl">Build</div><div class="val y">RUI-CHK / V0.2</div></div>
+      </div>
+      <div class="frame">
+        <span class="corner">§ FIG. 02</span>
+        <span class="stamp">CHECKOUT · 結算</span>
+        <img src="../02/screenshots/checkout/00-full-page.png" alt="瑞鹿製乳 checkout — apothecary-aubergine specimen">
+      </div>
+      <div class="frame-foot">
+        <div>FIG. 02 ／ 瑞鹿製乳 — 結算 ／ 印章 · LEDGER RULER · IMPERIAL DATE</div>
+        <div class="right"><b>RUI-CHK</b> ／ + <b>RUI-CAT</b></div>
+      </div>
+    </div>
+
+    <div class="spec-tail">
+      <div class="refused">
+        <div class="head">× REFUSED — what this is NOT</div>
+        <ul>
+          <li>Tmall red/orange urgency explosion (亲, 立即购买, 限时秒杀)</li>
+          <li>Stripe blue-and-white SaaS checkout</li>
+          <li>Glossier-clone pastel-lavender beauty</li>
+          <li>Luxury-watch dark-aubergine + gold-leaf</li>
+          <li>Shopify default 2-column with sidebar card</li>
+          <li>tailwind purple-500 / violet-600 defaults</li>
+        </ul>
+      </div>
+      <div class="ctas">
+        <div class="head">→ AVAILABLE VIEWS</div>
+        <a class="cta primary" href="../02/index.html" target="_blank">商品目錄 / CATALOG <span class="arr">↗</span></a>
+        <a class="cta" href="../02/checkout.html" target="_blank">結算 / CHECKOUT <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── SPECIMEN 03 — PENDING ───────── -->
+<section id="nav-03" class="pending">
+  <div class="spec-num-col">
+    <div class="num">03</div>
+    <div class="spec-num-meta">
+      <div><b style="color:var(--yellow);">PENDING</b> ／ AWAITING BRIEF</div>
+      <div>LANG ／ ──</div>
+      <div>STACK ／ ──</div>
+      <div>VIEWPORT ／ ──</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="spec-eyebrow eyebrow">
+      <span class="sec">§ SPECIMEN NO. 03</span>
+      <span class="sep">／</span>
+      <span>PENDING</span>
+      <span class="sep">／</span>
+      <span>AWAITING BRIEF</span>
+    </div>
+    <h2>──── pending<br><em>submit a brief, get a specimen.</em></h2>
+    <p>Each specimen is a test of whether the skill actually moves output out of the AI comfort zone. Don't pretend the skill works just because it's installed — every application is a new test. Open an issue with a brief, fork the skill, and ship the next specimen.</p>
+    <div class="ctas">
+      <a class="cta primary" href="https://github.com/EV9H/ANTIGEN.skill/issues/new?title=brief%3A+&labels=specimen-brief" target="_blank">SUBMIT A BRIEF <span class="arr">↗</span></a>
+      <a class="cta" href="https://github.com/EV9H/ANTIGEN.skill" target="_blank">FORK THE SKILL <span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────── footer ───────── -->
+<footer>
+  <div class="col-cred">
+    <div><b>ANTIGEN<span class="y">.</span> SKILL</b> ／ V0.2 ／ 2026.04.30</div>
+    <div>AN INDEX OF SPECIMENS PRODUCED UNDER THE <b>ANTI-GENERIC-FRONTEND</b> CLAUDE CODE SKILL.</div>
+    <div>"<span class="y">DON'T PRETEND THE SKILL WORKS JUST BECAUSE IT'S INSTALLED. EACH APPLICATION IS A TEST.</span>"</div>
+  </div>
+  <div class="col-meta">
+    <div>SOURCE ／ <b>github.com/EV9H/ANTIGEN.skill</b></div>
+    <div>LICENSE ／ MIT (skill) · CC-BY-SA-4.0 (specimens)</div>
+    <div>BUILT ／ ON CLAUDE OPUS 4.7 (1M)</div>
+    <div>STAMP ／ 2026.04.30 — INDEX 00 OF 04</div>
+  </div>
+  <div class="wordmark-big">AG<span class="dot">.</span></div>
+</footer>
+
+<script>
+  // Active rail nav based on scroll
+  const sections = ["nav-00", "nav-01", "nav-02", "nav-03"];
+  const rail = document.querySelectorAll(".rail .nums a");
+  const setActive = (id) => {
+    rail.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  };
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  sections.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+</script>
+</body>
+</html>

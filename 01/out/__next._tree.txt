@@ -1,0 +1,6 @@
+:HL["/antigen-examples/01/out/_next/static/chunks/15bz6jb4fruvr.css","style"]
+:HL["/antigen-examples/01/out/_next/static/media/0c8c4ded07fff55c-s.p.0wf336i9wr3zj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/antigen-examples/01/out/_next/static/media/70bc3e132a0a741e-s.p.1409xf.ylxg8g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/antigen-examples/01/out/_next/static/media/83afe278b6a6bb3c-s.p.0q-301v4kxxnr.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/antigen-examples/01/out/_next/static/media/9e9f04e3c37952ab-s.p.07uvnuj.ona6k.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"bf49-9sbC7DFUmrqcJUAQ"}

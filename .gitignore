@@ -1,0 +1,32 @@
+# This repo holds ONLY the static deploy artifacts for GitHub Pages.
+# Original source (Next.js, build tooling) lives in the user's working tree
+# under ~/Dev/AntiGen.skill/test-field/01/ — never commit it here.
+
+# Next.js source / tooling (safety net — should not be in this repo at all)
+node_modules/
+.next/
+src/
+public/
+*.tsx
+*.ts
+*.tsbuildinfo
+next.config.*
+tsconfig.json
+postcss.config.*
+eslint.config.*
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# .nojekyll IS committed — Pages needs it so /_next/ assets aren't filtered
+
+# Allow what's actually shipped
+!01/out/
+!01/screenshots/
+!02/
+!03/
